@@ -1,39 +1,48 @@
-// 1-masala
+let added_list = document.getElementById("added_list");
+let lists = document.querySelector(".lists");
 
-// let parent = document.querySelector(".parent");
-// const ul = document.createElement("ul");
+const added_btn = () => {
+  let list = document.createElement("div");
+  list.classList.add("list");
+  list.innerHTML = `<span><i class="checked fa-solid fa-check-double"></i></span>${prompt(
+    "Reja kiriting"
+  )} <i class="del fa-solid fa-pencil"></i>`;
+  lists.append(list);
+};
+added_list.addEventListener("click", added_btn);
 
-// for (let i = 1; i <= 10; i++) {
-//   const li = document.createElement("li");
-//   li.textContent = i;
-//   ul.appendChild(li);
-// }
-// parent.appendChild(ul);
+lists.addEventListener("click", (e) => {
+  if (e.target.classList.contains("del")) {
+    e.target.parentElement.remove();
+  }
+});
 
-// 2-masala
+lists.addEventListener("click", (e) => {
+  if (e.target.classList.contains("checked")) {
+    let icon = e.target;
+    if (icon.classList.contains("fa-check-double")) {
+      icon.classList.remove("fa-check-double");
+      icon.classList.add("fa-x");
+    } else {
+      icon.classList.remove("fa-x");
+      icon.classList.add("fa-check-double");
+    }
+  }
+});
 
-// let parent = document.querySelector(".parent");
-// const ul = document.createElement("ul");
-// for (let i = 1; i <= 10; i++) {
-//   const li = document.createElement("li");
-//   li.textContent = i;
-//   ul.appendChild(li);
-//   if (li.textContent % 2 == 0) {
-//     li.style.color = "red";
-//     li.classList = "even";
-//   } else {
-//     li.classList = "odd";
-//     li.style.color = "blue";
-//   }
-// }
-// parent.appendChild(ul);
+let time = document.getElementsByClassName("time")[0];
+let start = document.getElementsByClassName("start")[0];
+let stop = document.getElementsByClassName("stop")[0];
 
-// 3-masala
+let timer;
 
-// let parent = document.querySelector(".parent");
-// let arr = ["Asror", "Husniddin", "Fazliddin", "Asliddin"];
-// for (let i = 0; i < arr.length; i++) {
-//   const p = document.createElement("p");
-//   p.textContent = arr[i];
-//   parent.prepend(p);
-// }
+start.addEventListener("click", () => {
+  clearInterval(timer);
+  timer = setInterval(() => {
+    time.textContent = parseInt(time.textContent) + 1;
+  }, 1000);
+});
+stop.addEventListener("click", () => {
+  clearInterval(timer);
+  time.textContent = "00";
+});

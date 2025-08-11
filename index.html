@@ -4,8 +4,51 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="./css/main.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
   </head>
-  <body class="parent">
+  <body>
+    <div class="container">
+      <h1>Todo List</h1>
+      <div class=""><button>Done</button><button>Dont</button></div>
+      <div class="lists">
+        <div class="list">
+          <span> <i class="checked fa-solid fa-check-double"></i></span>
+          bugun dars soat 10 da
+          <i class="del fa-solid fa-pencil"></i>
+        </div>
+        <div class="list">
+          <span> <i class="checked fa-solid fa-check-double"></i></span>
+          bugun dars soat 11 da
+          <i class="del fa-solid fa-pencil"></i>
+        </div>
+        <div class="list">
+          <span> <i class="checked fa-solid fa-check-double"></i></span>
+          bugun dars soat 12 da
+          <i class="del fa-solid fa-pencil"></i>
+        </div>
+        <div class="list">
+          <span> <i class="checked fa-solid fa-check-double"></i></span>
+          bugun dars soat 13 da
+          <i class="del fa-solid fa-pencil"></i>
+        </div>
+      </div>
+      <div class="added_list_wrap">
+        <button id="added_list">Add new list</button>
+      </div>
+    </div>
+    <div class="parent">
+      <h2 class="time">00</h2>
+      <button class="start">start</button>
+      <button class="stop">stop</button>
+    </div>
+
     <script src="./js/main.js"></script>
   </body>
 </html>
